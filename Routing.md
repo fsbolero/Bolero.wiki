@@ -76,7 +76,7 @@ The router has a few helpful utilities:
 * `router.Link` takes an endpoint value and returns the corresponding URL.
 
     ```fsharp
-    navLink NavLinkMatch.All (router.Link Home) [] [text "Go to Home"]
+    a [attr.href (router.Link Home)] [text "Go to Home"]
     ```
 
 * `router.HRef` takes an endpoint and returns an `href` attribute pointing to the corresponding URL.
