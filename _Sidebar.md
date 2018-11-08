@@ -1,0 +1,6 @@
+* [Home](Home)
+* [Getting Started](https://github.com/tarmil/MiniBlazor.Template)
+* [Writing HTML](HTML)
+* [Using Elmish](Elmish)
+* [Routing](Routing)
+* [Remoting](Remoting)
