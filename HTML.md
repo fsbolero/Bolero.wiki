@@ -4,13 +4,13 @@ MiniBlazor provides F# functions to create HTML elements, attributes and event h
 
 To create an HTML element, just call the function with its name. It takes two arguments: a list of attributes and a list of child elements, and returns a value of type `Node`.
 
-Additionally, the function `text` creates a text node.
+Additionally, the function `text` creates a text node, and `textf` creates a text node using `printf`-style formatting.
 
 ```fsharp
-let myElement =
+let myElement name =
     div [] [
         h1 [] [text "My app"]
-        p [] [text "Hello and welcome to my app!"]
+        p [] [textf "Hello %s and welcome to my app!" name]
     ]
 ```
 
