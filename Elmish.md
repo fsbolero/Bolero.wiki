@@ -2,7 +2,7 @@ MiniBlazor applications use the Model-View-Update architecture using the [Elmish
 
 # Program component
 
-The main component for a MiniBlazor is `ElmishProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
+The main component for a MiniBlazor application is `ElmishProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
 
 For example, given the following simple Elmish counter program:
 
