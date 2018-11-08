@@ -139,7 +139,7 @@ You might need to use injected dependencies in a remote service: a logger, a dat
 1. Implement the service as a class inheriting from `RemoteHandler`. Dependencies can be injected from the constructor.
 
     ```fsharp
-    type MyServiceHandler(logger: ILogger<MyServiceHandler>) =
+    type MyServiceHandler(log: ILogger<MyServiceHandler>) =
         inherit RemoteHandler<MyService>()
 
         let mutable storage = Map.empty
@@ -147,12 +147,15 @@ You might need to use injected dependencies in a remote service: a logger, a dat
         override this.Handler =
             {
                 getEntry = fun key -> async {
+                    log.LogInformation("Retrieving {0}", key)
                     return Map.tryFind key
                 }
                 setEntry = fun (key, value) -> async {
+                    log.LogInformation("Setting {0} to {1}", key, value)
                     storage <- Map.add key value storage
                 }
                 deleteEntry = fun key -> async {
+                    log.LogInformation("Deleting {0}", key)
                     storage <- Map.remove key storage
                 }
             }
