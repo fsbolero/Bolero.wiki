@@ -27,6 +27,14 @@ Here are the steps to set up an inferred router:
           BlogList of user: string * page: int  // -> /list/tarmil/1
     ```
 
+    Arguments can have one of the following types:
+
+    * `string`
+    * `bool`
+    * integer: `int8` (aka `sbyte`), `uint8` (aka `byte`), `int16`, `uint16`, `int32` (aka `int`), `uint32`, `int64`, `uint64`
+    * `decimal`
+    * float: `single`, `double` (aka `float`)
+
 2. Add a field in the Elmish model that stores the endpoint:
 
     ```fsharp
