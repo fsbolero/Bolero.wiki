@@ -1,4 +1,4 @@
-MiniBlazor.Remoting provides the ability to easily call server-side functions from the client side.
+Bolero.Remoting provides the ability to easily call server-side functions from the client side.
 
 Remote calls are `POST` requests to a specific URL. Arguments and return values are automatically serialized to JSON.
 
@@ -11,7 +11,7 @@ The record should implement `IRemoteService` to define the URL for its functions
 For example, here is the definition of a service for a simple key-value pair storage:
 
 ```fsharp
-open MiniBlazor.Remoting
+open Bolero.Remoting
 
 type MyService =
     {
@@ -31,7 +31,7 @@ On the client side, you will typically want to call these functions in the `upda
 1. In your Blazor startup, add support for remoting:
 
     ```fsharp
-    open MiniBlazor.Remoting
+    open Bolero.Remoting
 
     type Startup() =
 
@@ -82,7 +82,7 @@ On the client side, you will typically want to call these functions in the `upda
 
 # Defining on the server side
 
-On the server side, MiniBlazor.Remoting is registered as a service and added as ASP.NET Core middleware. There are several ways to do so.
+On the server side, Bolero.Remoting is registered as a service and added as ASP.NET Core middleware. There are several ways to do so.
 
 ## A simple service
 

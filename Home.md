@@ -1,8 +1,8 @@
-Welcome to the MiniBlazor documentation!
+Welcome to the Bolero documentation!
 
-MiniBlazor is a set of tools and libraries to run F# applications in WebAssembly using [Blazor](https://blazor.net/).
+Bolero is a set of tools and libraries to run F# applications in WebAssembly using [Blazor](https://blazor.net/).
 
-* [Getting Started](https://github.com/tarmil/MiniBlazor.Template)
+* [Getting Started](https://github.com/tarmil/Bolero.Template)
 * [Writing HTML](HTML)
 * [Using Elmish](Elmish)
 * [Routing](Routing)

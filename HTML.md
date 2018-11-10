@@ -1,4 +1,4 @@
-MiniBlazor provides F# functions to create HTML elements, attributes and event handlers, and also instantiate Blazor components. All of these are defined in the module `MiniBlazor.Html`.
+Bolero provides F# functions to create HTML elements, attributes and event handlers, and also instantiate Blazor components. All of these are defined in the module `Bolero.Html`.
 
 # Elements
 

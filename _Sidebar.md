@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Getting Started](https://github.com/tarmil/MiniBlazor.Template)
+* [Getting Started](https://github.com/tarmil/Bolero.Template)
 * [Writing HTML](HTML)
 * [Using Elmish](Elmish)
 * [Routing](Routing)

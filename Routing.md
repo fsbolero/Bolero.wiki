@@ -1,4 +1,4 @@
-MiniBlazor provides facilities to bind the page's URL to the Elmish model.
+Bolero provides facilities to bind the page's URL to the Elmish model.
 
 # Inferred router
 

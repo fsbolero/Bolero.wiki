@@ -1,8 +1,8 @@
-MiniBlazor applications use the Model-View-Update architecture using the [Elmish](https://elmish.github.io/elmish/) library.
+Bolero applications use the Model-View-Update architecture using the [Elmish](https://elmish.github.io/elmish/) library.
 
 # Program component
 
-The main component for a MiniBlazor application is `ElmishProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
+The main component for a Bolero application is `ElmishProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
 
 For example, given the following simple Elmish counter program:
 
@@ -31,7 +31,7 @@ You can wrap it in a Blazor component as follows:
 
 ```fsharp
 open Elmish
-open MiniBlazor
+open Bolero
 
 type MyApp() =
     inherit ElmishProgramComponent<Model, Message>()
@@ -41,7 +41,7 @@ type MyApp() =
 
 # View components
 
-MiniBlazor works by calling the `view` on every `update`, and then diffing the returned node against the previously rendered page. This means that a part of the page that doesn't change after a given update still takes some computation to realize that it hasn't changed.
+Bolero works by calling the `view` on every `update`, and then diffing the returned node against the previously rendered page. This means that a part of the page that doesn't change after a given update still takes some computation to realize that it hasn't changed.
 
 Take the following example:
 
