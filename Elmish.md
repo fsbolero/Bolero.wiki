@@ -1,5 +1,15 @@
 Bolero applications use the Model-View-Update architecture using the [Elmish](https://elmish.github.io/elmish/) library.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [Program component](#program-component)
+- [View components](#view-components)
+  - [Customizing the model update check](#customizing-the-model-update-check)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Program component
 
 The main component for a Bolero application is `ProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.

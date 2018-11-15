@@ -1,5 +1,14 @@
 Bolero provides facilities to bind the page's URL to the Elmish model.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [Inferred router](#inferred-router)
+- [Custom router](#custom-router)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Inferred router
 
 The easiest way to create a router is by using an inferred router. In this mode of operation, you create an endpoint type which has a 1-to-1 correspondance with your supported URLs, and store it in the Elmish model.
