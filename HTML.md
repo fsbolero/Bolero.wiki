@@ -5,6 +5,7 @@ Bolero provides F# functions to create HTML elements, attributes and event handl
 
 
 - [Elements](#elements)
+- [Conditional elements](#conditional-elements)
 - [Attributes](#attributes)
 - [Event handlers](#event-handlers)
 - [Components](#components)
@@ -56,16 +57,79 @@ let myElements =
     ]
 ```
 
-`empty` represents an empty sequence of nodes. It can be useful for conditional content.
+`empty` represents an empty sequence of nodes: it is equivalent to `concat []`. This doesn't seem very useful at first, but it is actually important for conditional elements.
+
+# Conditional elements
+
+Due to the way that Blazor compares the rendered DOM when a change is applied, the returned HTML must always have the same structure: conditional elements can't be simply added. For example, the following may cause runtime errors:
 
 ```fsharp
 let myButton (label: option<string>) =
     button [] [
-        match label with
-        | Some l -> text l
-        | None -> empty
+        if label.IsSome then
+            yield text label.Value
     ]
 ```
+
+Rendering such conditional content must be done with the `cond` function instead.
+
+* `cond` can take a boolean value, and a function to call on this value returning a Node. For example, the following is correct:
+
+    ```fsharp
+    let myButton (label: option<string>) =
+        button [] [
+            cond label.IsSome <| function
+                | true -> text label.Value
+                | false -> empty
+        ]
+    ```
+    
+    You can also see here why `empty` is a useful value.
+
+* `cond` can also take a value whose type is an F# union, and a function that matches over the cases of this union. For example, `option<'T>` is an F# union, so the following is correct:
+
+    ```fsharp
+    let myButton (label: option<string>) =
+        button [] [
+            cond label <| function
+                | Some l -> text l
+                | None -> empty
+        ]
+    ```
+
+    Here's an example with a union defined in your code:
+    
+    ```fsharp
+    /// A list of usernames, truncated to two + number of others
+    type UserList =
+        | One of string
+        | Two of string * string
+        | Many of string * string * int
+    
+    /// Shows one of "*Alice* likes this", "*Alice* and *Bob* like this",
+    /// or "*Alice*, *Bob* and 12 others like this".
+    let showLikes (users: UserList) =
+        concat [
+            cond users <| function
+                | One uname -> b [] [text uname]
+                | Two (uname1, uname2) ->
+                    concat [
+                        b [] [text uname1]
+                        text " and "
+                        b [] [text uname2]
+                    ]
+                | Many (uname1, uname2, others) ->
+                    concat [
+                        b [] [text uname1]
+                        text ", "
+                        b [] [text uname2]
+                        textf " and %i others" others
+                    ]
+            cond users <| function
+                | One _ -> text " likes this."
+                | _     -> text " like this."
+        ]
+    ```
 
 # Attributes
 
