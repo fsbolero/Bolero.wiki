@@ -4,6 +4,7 @@ Bolero is a set of tools and libraries to run F# applications in WebAssembly usi
 
 * [Getting Started](https://github.com/tarmil/Bolero.Template)
 * [Writing HTML](HTML)
+* [HTML templates](Templating)
 * [Using Elmish](Elmish)
 * [Routing](Routing)
 * [Remoting](Remoting)

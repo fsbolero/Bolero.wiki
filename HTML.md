@@ -13,6 +13,8 @@ Bolero provides F# functions to create HTML elements, attributes and event handl
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+See also how to create HTML elements using [HTML templates](Templating).
+
 # Elements
 
 To create an HTML element, just call the function with its name. It takes two arguments: a list of attributes and a list of child elements, and returns a value of type `Node`.

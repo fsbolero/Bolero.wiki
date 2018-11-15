@@ -1,6 +1,7 @@
 * [Home](Home)
 * [Getting Started](https://github.com/tarmil/Bolero.Template)
 * [Writing HTML](HTML)
+* [HTML templates](Templating)
 * [Using Elmish](Elmish)
 * [Routing](Routing)
 * [Remoting](Remoting)
