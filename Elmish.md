@@ -2,7 +2,7 @@ Bolero applications use the Model-View-Update architecture using the [Elmish](ht
 
 # Program component
 
-The main component for a Bolero application is `ElmishProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
+The main component for a Bolero application is `ProgramComponent<'model, 'msg>`. This is a Blazor component whose content is defined by an Elmish program.
 
 For example, given the following simple Elmish counter program:
 
@@ -34,7 +34,7 @@ open Elmish
 open Bolero
 
 type MyApp() =
-    inherit ElmishProgramComponent<Model, Message>()
+    inherit ProgramComponent<Model, Message>()
 
     override this.Program = program
 ```

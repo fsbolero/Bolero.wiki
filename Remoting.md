@@ -40,11 +40,11 @@ On the client side, you will typically want to call these functions in the `upda
             |> ignore
     ```
 
-2. Retrieve the client-side service in the `ElmishProgramComponent` by using `this.Remote`:
+2. Retrieve the client-side service in the `ProgramComponent` by using `this.Remote`:
 
     ```fsharp
     type App() =
-        inherit ElmishProgramComponent<Model, Message>()
+        inherit ProgramComponent<Model, Message>()
 
         override this.Program =
             // Retrieve the service
