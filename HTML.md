@@ -5,7 +5,8 @@ Bolero provides F# functions to create HTML elements, attributes and event handl
 
 
 - [Elements](#elements)
-- [Conditional elements](#conditional-elements)
+  - [Conditional elements](#conditional-elements)
+  - [Collection elements](#collection-elements)
 - [Attributes](#attributes)
 - [Event handlers](#event-handlers)
 - [Components](#components)
@@ -61,7 +62,7 @@ let myElements =
 
 `empty` represents an empty sequence of nodes: it is equivalent to `concat []`. This doesn't seem very useful at first, but it is actually important for conditional elements.
 
-# Conditional elements
+## Conditional elements
 
 Due to the way that Blazor compares the rendered DOM when a change is applied, the returned HTML must always have the same structure: conditional elements can't be simply added. For example, the following may cause runtime errors:
 
@@ -132,6 +133,21 @@ Rendering such conditional content must be done with the `cond` function instead
                 | _     -> text " like this."
         ]
     ```
+
+## Collection elements
+
+Similarly, rendering collections using a function such as `List.map` to create a list of nodes can cause runtime errors. Instead, collections of items should be rendered using the function `forEach`.
+
+```fsharp
+let listUsers (names: string list) =
+    p [] [
+        text "Here are the users:"
+        ul [] [
+            forEach names <| fun name ->
+                li [] [text name]
+        ]
+    ]
+```
 
 # Attributes
 
