@@ -43,8 +43,12 @@ Templates can also define "holes" to be filled by content defined in F#.
 
 Holes are defined in the HTML template with the following syntax: `${HoleName}`. Such a hole defines a method with the same name, which you can call before `.Elt()` to fill its value.
 
+```html
+<div id="${Id}">Hello, ${Who}!</div>
+```
+
 ```fsharp
-type Hello = Template<"""<div id="${Id}">Hello, ${Who}!</div>""">
+type Hello = Template<"hello.html">
 
 let hello =
     Hello()
@@ -59,8 +63,12 @@ Here are the types of holes available.
 
 A hole define inside normal HTML content is a Node hole. It can be filled by either a string or a Node.
 
+```html
+<div>Hello, ${Who}!</div>
+```
+
 ```fsharp
-type Hello = Template<"""<div>Hello, ${Who}!</div>""">
+type Hello = Template<"hello.html">
 
 // Fill with a string
 let hello = Hello().Who("world").Elt()
@@ -71,11 +79,15 @@ let hello = Hello().Who(b [] [text "world"]).Elt()
 
 Such a hole can be defined multiple times, and the content will be duplicated accordingly.
 
+```html
+<p>
+    <i>Computer, to ${Who}:</i>
+    Hello, ${Who}!
+</p>
+```
+
 ```fsharp
-type Hello = Template<"""<p>
-                             <i>Computer, to ${Who}:</i>
-                             Hello, ${Who}!
-                         </p>""">
+type Hello = Template<"hello.html">
 
 let hello = Hello().Who("world").Elt()
 ```
@@ -84,19 +96,27 @@ let hello = Hello().Who("world").Elt()
 
 A hole defined inside an HTML attribute can only be filled by a string.
 
+```html
+<div class="greeting ${Class}">Hello, world!</div>
+```
+
 ```fsharp
-type Hello = Template<"""<div class="greeting ${Class}">Hello, world!</div>"""
+type Hello = Template<"hello.html">
 
 let hello = Hello().Class("heading").Elt()
 ```
 
 A hole can be defined both inside an HTML attribute and in normal HTML content; in this case it can still only be filled by a string.
 
+```html
+<label>
+    ${Label}:
+    <input placeholder="${Label}" />
+</label>
+```
+
 ```fsharp
-type Hello = Template<"""<label>
-                             ${Label}:
-                             <input placeholder="${Label}" />
-                         </label>""">
+type Hello = Template<"hello.html">
 
 let hello = Hello().Label("First name").Elt()
 ```
@@ -105,16 +125,24 @@ let hello = Hello().Label("First name").Elt()
 
 Holes defined as the value of an event attribute, eg. an attribute whose name starts with `on`, are treated as event handlers. They are filled by passing an anonymous function of type `UIEventArgs -> unit`.
 
+```html
+<button onclick="${Greet}">Hello!</button>
+```
+
 ```fsharp
-type Hello = Template<"""<button onclick="${Greet}">Hello!</button>""">
+type Hello = Template<"hello.html">
 
 let hello = Hello().Greet(fun _ -> printfn "Hello, world!").Elt()
 ```
 
 Specific events have corresponding subtypes of `UIEventArgs`: for example, `onclick` uses `UIMouseEventArgs`.
 
+```html
+<button onclick="${Greet}">Hello!</button>
+```
+
 ```fsharp
-type Hello = Template<"""<button onclick="${Greet}">Hello!</button>""">
+type Hello = Template<"hello.html">
 
 let hello =
     Hello()
@@ -129,13 +157,17 @@ Holes defined as the value of a `bind` define two-way binding with the element's
 1. The current value, which generally comes from the [Elmish](Elmish) model.
 2. A setter function, which generally calls the Elmish dispatch function.
 
+```html
+<input bind="${Username}">
+```
+
 ```fsharp
 type Model = { username: string }
 
 type Message =
     | SetUsername of string
 
-type Hello = Template<"""<input bind="${Username}">""">
+type Hello = Template<"hello.html">
 
 let hello model dispatch =
     Hello()
@@ -149,13 +181,17 @@ The type of the binding value depends on the element on which the `bind` attribu
 * `<input type="checkbox">` has a boolean value, and can be filled by a `bool`.
 * `<input>` with other types or no type, `<textarea>` and `<select>` have an arbitrary value, and can be filled by a `string`.
 
+```html
+<input type="checkbox" bind="${IsChecked}">
+```
+
 ```fsharp
 type Model = { isChecked: bool }
 
 type Message =
     | SetChecked of bool
 
-type Hello = Template<"""<input type="checkbox" bind="${IsChecked}">"""
+type Hello = Template<"hello.html">
 
 let hello model dispatch =
     Hello()
@@ -165,16 +201,20 @@ let hello model dispatch =
 
 The same hole name can be reused anywhere a string hole can be used, and it will be updated accordingly.
 
+```html
+<div>
+    <input bind="${Name}">
+    <p>Hello, ${Name}!</p>
+</div>
+```
+
 ```fsharp
 type Model = { name: string }
 
 type Message =
     | SetName of string
 
-type Hello = Template<"""<div>
-                             <input bind="${Name}">
-                             <p>Hello, ${Name}!</p>
-                         </div>""">
+type Hello = Template<"hello.html">
 
 let hello model dispatch =
     Hello()
