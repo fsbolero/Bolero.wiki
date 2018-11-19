@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Getting Started](https://github.com/tarmil/Bolero.Template)
+* [Getting Started](https://github.com/intellifactory/Bolero.Template)
 * [Writing HTML](HTML)
 * [HTML templates](Templating)
 * [Using Elmish](Elmish)
