@@ -67,6 +67,7 @@ let myElements =
 Due to the way that Blazor compares the rendered DOM when a change is applied, the returned HTML must always have the same structure: conditional elements can't be simply added. For example, the following may cause runtime errors:
 
 ```fsharp
+// May fail at runtime.
 let myButton (label: option<string>) =
     button [] [
         if label.IsSome then
@@ -168,6 +169,30 @@ To create a custom attribute for which there isn't a function, use the `=>` oper
 ```fsharp
 let myElement =
     p ["data-kind" => "paragraph"] [
+        text "Hello and welcome to my app!"
+    ]
+```
+
+## Conditional attributes
+
+Like with elements (see [Conditional elements](#conditional-elements)), naively adding conditional attributes can lead to runtime errors.
+
+```fsharp
+// May fail at runtime.
+let myElement (isBlue: bool) =
+    p [
+        if isBlue then
+            yield attr.style "color: blue;"
+    ] [
+        text "Hello and welcome to my app!"
+    ]
+```
+
+Instead if an attribute may or may not need to be added depending on a condition, always add the attribute and give it a value of `false` or `null` when it should be omitted.
+
+```fsharp
+let myElement (isBlue: bool) =
+    p [attr.style (if isBlue then "color: blue;" else null)] [
         text "Hello and welcome to my app!"
     ]
 ```
