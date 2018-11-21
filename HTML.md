@@ -8,6 +8,7 @@ Bolero provides F# functions to create HTML elements, attributes and event handl
   - [Conditional elements](#conditional-elements)
   - [Collection elements](#collection-elements)
 - [Attributes](#attributes)
+  - [Conditional attributes](#conditional-attributes)
 - [Event handlers](#event-handlers)
 - [Components](#components)
 - [NavLink](#navlink)

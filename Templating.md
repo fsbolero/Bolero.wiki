@@ -10,6 +10,7 @@ In addition to creating HTML content [with F# functions](HTML), Bolero enables i
   - [Attribute holes](#attribute-holes)
   - [Event holes](#event-holes)
   - [Data binding holes](#data-binding-holes)
+    - [Event handlers for data binding](#event-handlers-for-data-binding)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -220,4 +221,55 @@ let hello model dispatch =
     Hello()
         .Name(model.name, fun n -> dispatch (SetName n))
         .Elt()
+```
+
+### Event handlers for data binding
+
+The binding can listen to changes on the input element using one of two different event handlers: `onchange` or `oninput`.
+
+* `onchange` is triggered when a change is "committed" by the user. For example, on a text input, it is triggered when the user presses Enter or unfocuses the element after changing the value.
+* `oninput` is triggered on every user interaction on the element that changes its value. For example, on a text input, it is triggered on every keystroke.
+
+By default, `bind` uses the following event handler:
+
+* On `<select>` and `<input type="checkbox">`, `onchange` is used.
+* On `<textarea>` and other types of `<input>`, `oninput` is used.
+
+You can override this behavior by using the attribute `bind-onchange` or `bind-oninput` instead of `bind`.
+
+```html
+<div>
+    <input bind-onchange="${Name}">
+    <!-- Changes when the user commits the above input,
+         rather than on every keystroke: -->
+    <p>Hello, ${Name}!</p>
+</div>
+```
+
+```fsharp
+type Model = { name: string }
+
+type Message =
+    | SetName of string
+
+type Hello = Template<"hello.html">
+
+let hello model dispatch =
+    Hello()
+        .Name(model.name, fun n -> dispatch (SetName n))
+        .Elt()
+```
+
+The same hole can be bound to two inputs using two different handlers. For example:
+
+```html
+<p>
+    When you type here, the second input's content is updated immediately:
+    <input bind="${Name}">
+</p>
+<p>
+    When you type here, the first input's content is only updated
+    when you exit the input box or press Enter:
+    <input bind-onchange="${Name}">
+</p>
 ```
