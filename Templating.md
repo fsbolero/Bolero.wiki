@@ -182,6 +182,8 @@ The type of the binding value depends on the element on which the `bind` attribu
 * `<input type="checkbox">` has a boolean value, and can be filled by a `bool`.
 * `<input>` with other types or no type, `<textarea>` and `<select>` have an arbitrary value, and can be filled by a `string`.
 
+> Note: Radio buttons (`<input type="radio">`) are not yet supported by Blazor, and therefore by Bolero; see [the issue on Blazor's tracker](https://github.com/aspnet/Blazor/issues/1322).
+
 ```html
 <input type="checkbox" bind="${IsChecked}">
 ```
