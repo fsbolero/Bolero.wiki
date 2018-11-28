@@ -5,6 +5,7 @@ Bolero provides facilities to bind the page's URL to the Elmish model.
 
 
 - [Inferred router](#inferred-router)
+  - [Format](#format)
 - [Custom router](#custom-router)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -15,7 +16,7 @@ The easiest way to create a router is by using an inferred router. In this mode 
 
 Here are the steps to set up an inferred router:
 
-1. Create the endpoint type, which must be an F# union type. Each case corresponds to a path prefixed by the case's name. The case's arguments are the consecutive fragments of the path. For example:
+1. Create the endpoint type. Typically, it will be an F# union type where each case corresponds to a path prefixed by the case's name and the case's arguments are the consecutive fragments of the path. For example:
 
     ```fsharp
     type Page =
@@ -23,26 +24,8 @@ Here are the steps to set up an inferred router:
         | BlogArticle of id: int                // -> /BlogEntry/42
         | BlogList of user: string * page: int  // -> /BlogList/tarmil/1
     ```
-
-    To customize the prefix fragment, you can use the `EndPoint` attribute:
-
-    ```fsharp
-    type Page =
-        | [<EndPoint "/">]
-          Home                                  // -> /
-        | [<EndPoint "/article">]
-          BlogArticle of id: int                // -> /article/42
-        | [<EndPoint "/list">]
-          BlogList of user: string * page: int  // -> /list/tarmil/1
-    ```
-
-    Arguments can have one of the following types:
-
-    * `string`
-    * `bool`
-    * integer: `int8` (aka `sbyte`), `uint8` (aka `byte`), `int16`, `uint16`, `int32` (aka `int`), `uint32`, `int64`, `uint64`
-    * `decimal`
-    * float: `single`, `double` (aka `float`)
+    
+    See [Format](#format) for all the supported types and how to customize the corresponding path.
 
 2. Add a field in the Elmish model that stores the endpoint:
 
@@ -92,6 +75,80 @@ The router has a few helpful utilities:
 
     ```fsharp
     a [router.HRef Home] [text "Go to Home"]
+    ```
+
+## Format
+
+`Router.infer` supports the following types:
+
+* Standard library types:
+
+    * `string`
+    * `bool`
+    * integer: `int8` (aka `sbyte`), `uint8` (aka `byte`), `int16`, `uint16`, `int32` (aka `int`), `uint32`, `int64`, `uint64`
+    * `decimal`
+    * float: `single`, `double` (aka `float`)
+
+* F# union types. Each case corresponds to a path prefixed by the case's name. The case's arguments are the consecutive fragments of the path:
+
+    ```fsharp
+    type Page =
+        | Home                                  // -> /Home
+        | BlogArticle of id: int                // -> /BlogEntry/42
+        | BlogList of user: string * page: int  // -> /BlogList/tarmil/1
+    ```
+
+    To customize the prefix fragment, you can use the `EndPoint` attribute:
+
+    ```fsharp
+    type Page =
+        | [<EndPoint "/">]
+          Home                                  // -> /
+        | [<EndPoint "/article">]
+          BlogArticle of id: int                // -> /article/42
+        | [<EndPoint "/list">]
+          BlogList of user: string * page: int  // -> /list/tarmil/1
+    ```
+
+* Tuples. The values of the tuple are the consecutive fragments of the path.
+
+    ```fsharp
+    type Page = int * string    // -> /42/abc
+    ```
+
+* F# record types. The fields of the record are the consecutive fragments of the path.
+
+    ```fsharp
+    type Page =
+        {
+            x: int
+            y: string
+        }
+    // -> /42/abc
+    ```
+
+* Lists and arrays. The first fragment of the path is the number of items, and the items themselves are the consecutive fragments.
+
+    ```fsharp
+    type Page = list<string>   // -> /3/abc/def/ghi
+    ```
+
+* Any combination of the above, including recursive types.
+
+    ```fsharp
+    type Page =
+        | [<EndPoint "/article">]
+          Article of ArticleId          // -> /article/123/announcing-bolero
+        | [<EndPoint "/list">]
+          List of tags: list<string>    // -> /list/2/bolero/blazor
+        | [<EndPoint "/login">]
+          LoginAndRedirectTo of Page    // -> /login/list/2/bolero/blazor
+          
+    and ArticleId =
+        {
+            uid: int
+            slug: string
+        }
     ```
 
 # Custom router
