@@ -11,6 +11,7 @@ In addition to creating HTML content [with F# functions](HTML), Bolero enables i
   - [Event holes](#event-holes)
   - [Data binding holes](#data-binding-holes)
     - [Event handlers for data binding](#event-handlers-for-data-binding)
+  - [Nested templates](#nested-templates)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -30,7 +31,7 @@ The type provider `Bolero.Template` takes one static parameter, which is a strin
     type Hello = Template<"hello.html">
     ```
 
-> The difference between the two is based on a simple heursitic: if the string starts with the character `'<'`, it is read as plain HTML, otherwise it is read as a file path.
+> The difference between the two is based on a simple heursitic: if the string contains the character `'<'`, it is read as plain HTML, otherwise it is read as a file path.
 
 To instantiate a template, call its constructor and then the `.Elt()` method.
 
@@ -274,4 +275,51 @@ The same hole can be bound to two inputs using two different handlers. For examp
     when you exit the input box or press Enter:
     <input bind-onchange="${Name}">
 </p>
+```
+
+## Nested templates
+
+It is sometimes convenient to define a set of templates together in the same file. For example, a set of related widgets. Or the template for a list together with the template for an item in this list.
+
+This can be done using the `<template>` HTML tag. Such a template is identified by the `id` attribute on the tag, and its contents is the HTML contents of the `<template>` tag.
+
+On the F# side, nested templates are available as a nested class under the file's own template class. For example:
+
+```html
+<p>Here are my best friends:</p>
+<ul>
+    ${Friends}
+    <template id="Friend">
+        <li>${Name}</li>
+    </template>
+</ul>
+```
+
+```fsharp
+type FriendList = Template<"friendList.html">
+
+// Use the nested template `Friend`.
+let showFriend (name: string) =
+    FriendList.Friend()
+        .Name(name)
+        .Elt()
+
+// Use the main template (full HTML file minus the <template> tag).
+let listFriends (names: list<string>) =
+    FriendList()
+        .Friends(forEach names showFriend)
+        .Elt()
+
+listFriends ["Alice"; "Bob"; "Chloe"]
+```
+
+The above code renders the following HTML:
+
+```html
+<p>Here are my best friends:</p>
+<ul>
+    <li>Alice</li>
+    <li>Bob</li>
+    <li>Chloe</li>
+</ul>
 ```
