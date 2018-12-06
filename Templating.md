@@ -11,7 +11,7 @@ In addition to creating HTML content [with F# functions](HTML), Bolero enables i
   - [Event holes](#event-holes)
   - [Data binding holes](#data-binding-holes)
     - [Event handlers for data binding](#event-handlers-for-data-binding)
-  - [Nested templates](#nested-templates)
+- [Nested templates](#nested-templates)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -277,7 +277,7 @@ The same hole can be bound to two inputs using two different handlers. For examp
 </p>
 ```
 
-## Nested templates
+# Nested templates
 
 It is sometimes convenient to define a set of templates together in the same file. For example, a set of related widgets. Or the template for a list together with the template for an item in this list.
 
