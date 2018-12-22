@@ -10,6 +10,7 @@ Bolero provides F# functions to create HTML elements, attributes and event handl
 - [Attributes](#attributes)
   - [Conditional attributes](#conditional-attributes)
 - [Event handlers](#event-handlers)
+- [Data bindings](#data-bindings)
 - [Components](#components)
 - [NavLink](#navlink)
 
@@ -229,6 +230,58 @@ let myElement =
         on.event "customevent" (fun _ -> printfn "Custom event!")
     ] [
         text "Click me!"
+    ]
+```
+
+# Data bindings
+
+Attributes defined in the `bind` module define two-way binding with the element's value. These functions take two arguments:
+
+1. The current value, which generally comes from the [Elmish](Elmish) model.
+2. A setter function, which generally calls the Elmish dispatch function.
+
+Here is an example using `bind.input`:
+
+```fsharp
+type Model = { username: string }
+
+type Message =
+    | SetUsername of string
+
+let hello model dispatch =
+    input [
+        bind.input model.username (fun n -> dispatch (SetUsername n))
+    ]
+```
+
+The functions in the `bind` module are:
+
+* `bind.input` binds to the `value` property of an element, as a string, by listening to the `oninput` event. This means that the callback is called on every user interaction on the element that changes its value. For example, on a text input, it is triggered on every keystroke.
+
+    It is suitable for `input` and `textarea` elements.
+
+* `bind.change` is identical to `bind.input` except that it listens to the `onchange` event. This means that the callback is called when a change is "committed" by the user. For example, on a text input, it is triggered when the user presses Enter or unfocuses the element after changing the value.
+
+    It is suitable for `input`, `textarea` and `select` elements.
+
+* `bind.inputInt` and `bind.changeInt` bind to the `value` property of an element as an `int`, by listening to the corresponding event. They are particularly suitable with an input that has ```attr.``type`` "number"```. If the value cannot be parsed as an `int` during an event, the setter is not called.
+
+* `bind.inputFloat` and `bind.changeFloat` bind to the `value` property of an element as a `float`, by listening to the corresponding event. They are particularly suitable with an input that has ```attr.``type`` "number"```. If the value cannot be parsed as a `float` during an event, the setter is not called.
+
+* `bind.checked` binds to the `checked` property of a checkbox input. Note that you also need to add ```attr.``type`` "checkbox"``` to the input.
+
+> Note: Radio buttons (```attr.``type`` "radio"```) are not yet supported by Blazor, and therefore by Bolero; see [the issue on Blazor's tracker](https://github.com/aspnet/Blazor/issues/1322).
+
+```fsharp
+type Model = { isChecked: bool }
+
+type Message =
+    | SetChecked of bool
+
+let hello model dispatch =
+    input [
+        attr.``type`` "checkbox"
+        bind.checked model.isChecked (fun c -> dispatch (SetChecked c))
     ]
 ```
 
