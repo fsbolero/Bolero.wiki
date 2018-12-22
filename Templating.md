@@ -63,7 +63,7 @@ Here are the types of holes available.
 
 ## Node holes
 
-A hole define inside normal HTML content is a Node hole. It can be filled by either a string or a Node.
+A hole defined inside normal HTML content is a Node hole. It can be filled by either a string or a Node.
 
 ```html
 <div>Hello, ${Who}!</div>
