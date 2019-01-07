@@ -4,11 +4,26 @@ Bolero provides facilities to bind the page's URL to the Elmish model.
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
+- [Prerequisites](#prerequisites)
 - [Inferred router](#inferred-router)
   - [Format](#format)
 - [Custom router](#custom-router)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+# Prerequisites
+
+In order to use routing, you need to make sure that the page's base URL is set correctly. In most cases, you simply need to add the following inside the `<head>` of your page:
+
+```html
+<base href="/">
+```
+
+If the root of your application is a subpath, then you need to set that subpath as the base, **including the trailing slash**. For example, if you have an application served at `https://someone.github.io/myrepo/`, then you need the following:
+
+```html
+<base href="/myrepo/">
+```
 
 # Inferred router
 
