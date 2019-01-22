@@ -113,15 +113,44 @@ The router has a few helpful utilities:
         | BlogList of user: string * page: int  // -> /BlogList/tarmil/1
     ```
 
-    To customize the prefix fragment, you can use the `EndPoint` attribute:
+    To customize the path, you can use the `EndPoint` attribute, with parameters indicated by `{curly_braces}`.
 
     ```fsharp
     type Page =
         | [<EndPoint "/">]
           Home                                  // -> /
-        | [<EndPoint "/article">]
+        | [<EndPoint "/article/{id}">]
           BlogArticle of id: int                // -> /article/42
-        | [<EndPoint "/list">]
+        | [<EndPoint "/list/{user}/{page}">]
+          BlogList of user: string * page: int  // -> /list/tarmil/1
+    ```
+    
+    An `{*asterisk}` indicates that this parameter catches the rest of the path. It must be the last parameter in the path, and correspond to a value of type `string`, `list` or `array`.
+    
+    ```fsharp
+    type Page =
+        | [<EndPoint "/list/{user}/tagged/{*tags}">]
+          ListTagged of user: string * tags: list<string>
+          
+    Tagged("tarmil", ["bolero"; "webassembly"])
+    // -> /list/tarmil/tagged/bolero/webassembly
+    ```
+    
+    Several cases can share a common prefix in their paths, as long as any parameters in this common prefix have the same type.
+    
+    ```fsharp
+    type Page =
+        | [<EndPoint "/user/{user}/favorites">]
+          Favorites of user: string
+        | [<EndPoint "/user/{user}/comments">]
+          Comments of user: string
+    ```
+    
+    The path must contain a `{parameter}` for each of its case's values. Alternatively, the path can consist of a single non-parameter fragment; in this case, the values are appended in order as separate fragments.
+    
+    ```fsharp
+    type Page =
+        | [<EndPoint "/list">]                  // Equivalent to /list/{user}/{page}
           BlogList of user: string * page: int  // -> /list/tarmil/1
     ```
 
@@ -153,11 +182,11 @@ The router has a few helpful utilities:
     ```fsharp
     type Page =
         | [<EndPoint "/article">]
-          Article of ArticleId          // -> /article/123/announcing-bolero
-        | [<EndPoint "/list">]
-          List of tags: list<string>    // -> /list/2/bolero/blazor
-        | [<EndPoint "/login">]
-          LoginAndRedirectTo of Page    // -> /login/list/2/bolero/blazor
+          Article of ArticleId              // -> /article/123/announcing-bolero
+        | [<EndPoint "/list/{*tags}">]
+          List of tags: list<string>        // -> /list/bolero/blazor
+        | [<EndPoint "/login/{page}">]
+          LoginAndRedirectTo of page: Page  // -> /login/list/bolero/blazor
           
     and ArticleId =
         {
