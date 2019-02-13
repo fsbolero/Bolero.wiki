@@ -12,6 +12,7 @@ In addition to creating HTML content [with F# functions](HTML), Bolero enables i
   - [Data binding holes](#data-binding-holes)
     - [Event handlers for data binding](#event-handlers-for-data-binding)
 - [Nested templates](#nested-templates)
+- [Hot reloading](#hot-reloading)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -323,3 +324,67 @@ The above code renders the following HTML:
     <li>Chloe</li>
 </ul>
 ```
+
+# Hot reloading
+
+Starting with version 0.3, Bolero can reload the contents of HTML template files and update running applications automatically. This enables a smooth experience when designing the page: run the application, edit the HTML file, save, and the changes are reflected immediately in the browser.
+
+![Hot reload in action](hotreload.gif)
+
+Hot reloading requires a server side ASP.NET Core project: it watches for file changes, and sends the updated template to the client via SignalR.
+
+Hot reloading is enabled by default in the [project template](https://github.com/intellifactory/Bolero.Template).
+
+Here is how to enable it in an existing project with a server side:
+
+* On the server side:
+
+    * Reference the NuGet package `Bolero.HotReload.Server`.
+
+        ```
+        paket add Bolero.HotReload.Server -p src/MyServer/MyServer.fsproj
+        ```
+
+    * Configure hot reload in the startup class's `ConfigureServices` with the directory that contains your HTML files:
+
+        ```fsharp
+        member this.ConfigureServices(services: IServiceCollection) =
+            services
+                #if DEBUG
+                .AddHotReload(templateDir = "../MyClient/wwwroot")
+                #endif
+            |> ignore
+        ```
+
+    * Enable hot reload in the startup class's `Configure`:
+    
+        ```fsharp
+        member this.Configure(app: IApplicationBuilder, env: IHostingEnvironment) =
+            app
+                #if DEBUG
+                .UseHotReload()
+                #endif
+                .UseBlazor<Client.Startup>()
+            |> ignore
+        ```
+
+* On the client side:
+
+    * Reference the NuGet package `Bolero.HotReload`.
+
+        ```
+        paket add Bolero.HotReload -p src/MyClient/MyClient.fsproj
+        ```
+    
+    * Configure hot reload in the Elmish program:
+    
+        ```fsharp
+        type MyApp() =
+            inherit ProgramComponent<Model, Message>()
+
+            override this.Program =
+                Program.mkSimple (fun _ -> initModel) update view
+                #if DEBUG
+                |> Program.withHotReloading
+                #endif
+        ```
