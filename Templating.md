@@ -155,7 +155,7 @@ let hello =
 
 ## Data binding holes
 
-Holes defined as the value of a `bind` define two-way binding with the element's value. The filling method for such a hole takes two arguments:
+Holes defined as the value of a `bind` attribute define two-way binding with the element's value. The filling method for such a hole takes two arguments:
 
 1. The current value, which generally comes from the [Elmish](Elmish) model.
 2. A setter function, which generally calls the Elmish dispatch function.
