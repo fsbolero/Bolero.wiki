@@ -112,8 +112,10 @@ Rendering such conditional content must be done with the `cond` function instead
         | Two of string * string
         | Many of string * string * int
     
-    /// Shows one of "*Alice* likes this", "*Alice* and *Bob* like this",
-    /// or "*Alice*, *Bob* and 12 others like this".
+    /// Shows one of the following, depending on the number of users:
+    /// * "*Alice* likes this"
+    /// * "*Alice* and *Bob* like this"
+    /// * "*Alice*, *Bob* and 12 others like this"
     let showLikes (users: UserList) =
         concat [
             cond users <| function
